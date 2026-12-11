@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="preview.png" width="100%" alt="A Herdr window with the GitHub pill in its tab bar and the panel open beside the terminal, listing sample issues">
+</p>
+
 # herdr-ghub
 
 **A GitHub panel for the [Herdr app](https://herdr.dev): the open issues and
@@ -88,9 +92,9 @@ The mod runs programs and, through `gh`, reaches the network:
 - `gh api graphql`, `gh issue view`, `gh pr view` — reads only.
 - Your login shell (`$SHELL -ilc`), only when `gh` is signed out inside
   Herdr, and only to print `GH_TOKEN`/`GITHUB_TOKEN` so the one `gh` call
-  can use it.
+  can use it. The token never touches a file.
 - A temp folder under `$TMPDIR` (`mktemp -d`), removed when the helper
-  exits: it holds each call's output, including that one login shell's.
+  exits: it holds each `gh` call's output.
 - `open` / `xdg-open`, when you click the browser button.
 
 It saves nothing of its own: the temp folder is deleted on exit. Spaces on

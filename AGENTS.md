@@ -75,6 +75,8 @@ mods/tabs-ghub/          a fork of Herdr's shipped tabs mod: the pills after
                          open memory. Frozen at the version it was forked from.
 test/quality/, tools/    the quality gate npm test runs after the mod's tests
 .github/workflows/       CI: npm test on Linux and macOS, one workflow each
+preview.png, assets/     the gallery image, and preview.html, the mockup it
+                         is rendered from (sample data, never a real shot)
 RECIPE.md                the brief to rebuild all of this from scratch
 keys.json                the section to merge into the app home's keys.json
 ```

@@ -87,8 +87,7 @@ space's machine):
   - Only when gh says it is signed out: the person's login shell
     (`$SHELL -ilc`), solely to print `GH_TOKEN`/`GITHUB_TOKEN`, capped at
     10 seconds. The token goes straight into the one gh call's
-    environment; the temp folder below holds that shell's output until
-    the helper exits.
+    environment and is never written to a file.
 - `open` (macOS), `xdg-open` (Linux) or `explorer.exe` (Windows) with a
   github URL, when the browser button is clicked.
 

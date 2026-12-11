@@ -66,18 +66,21 @@ signed_out() {
 
 # Herdr started from the Dock has no GITHUB_TOKEN a shell profile exports:
 # ask the login shell to print it (10 s cap), never to run gh, and keep it
-# in this process only.
+# in this process only. Its output is read through a pipe, never a file:
+# the token must not reach the disk.
 token_your_terminal_sets() {
-  "${SHELL:-/bin/sh}" -ilc "$PRINT_TOKEN" "$TOKEN_MARK" </dev/null >"$dir/shell" 2>/dev/null &
-  pid=$!
-  i=0
-  while [ "$i" -lt "$LOGIN_SHELL_DEADLINE_ROUNDS" ] && kill -0 "$pid" 2>/dev/null; do
-    sleep 0.2
-    i=$((i + 1))
-  done
-  kill "$pid" 2>/dev/null
-  wait "$pid" 2>/dev/null
-  sed -n "s/^$TOKEN_MARK//p" "$dir/shell" | tail -1
+  seen=$(
+    "${SHELL:-/bin/sh}" -ilc "$PRINT_TOKEN" "$TOKEN_MARK" </dev/null 2>/dev/null &
+    pid=$!
+    i=0
+    while [ "$i" -lt "$LOGIN_SHELL_DEADLINE_ROUNDS" ] && kill -0 "$pid" 2>/dev/null; do
+      sleep 0.2
+      i=$((i + 1))
+    done
+    kill "$pid" 2>/dev/null
+    wait "$pid" 2>/dev/null
+  )
+  printf '%s\n' "$seen" | sed -n "s/^$TOKEN_MARK//p" | tail -1
 }
 
 ask_gh
