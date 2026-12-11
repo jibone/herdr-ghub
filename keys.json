@@ -1,0 +1,5 @@
+{
+  "layout:main-copy": {
+    "cmd-shift-i": { "command": "layout.toggle", "args": { "id": "ghub" } }
+  }
+}
